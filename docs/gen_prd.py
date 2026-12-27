@@ -114,7 +114,7 @@ def table_after(par, data):
 # ---------- 1. Informasi Proyek ----------
 set_text(P[1], "Judul Project \t: NgeGym - Aplikasi Tutorial Gym dari Rumah")
 set_text(P[6], "Nama Proyek \t\t: NgeGym")
-set_text(P[7], "Versi Dokumen \t: v 1.8")
+set_text(P[7], "Versi Dokumen \t: v 1.9")
 set_text(P[8], "Tanggal \t\t: 24 Desember 2026")
 
 # ---------- 2. Overview ----------
@@ -256,8 +256,8 @@ table_after(P[37], [
     ["F-04", "Katalog Kelas", "Menampilkan daftar kelas tutorial gym dari rumah dengan penanda gratis, sekali bayar, atau langganan bulanan; dapat difilter.", "Member", "Must"],
     ["F-05", "Detail Kelas", "Menampilkan deskripsi kelas, trainer (atau label \"NgeGym Official\" bila kelas tidak memiliki trainer), daftar hari latihan, dan status akses member.", "Member", "Must"],
     ["F-06", "Akses Kelas Gratis", "Member dapat langsung membuka dan menjalani hari latihan pada kelas gratis.", "Member", "Must"],
-    ["F-07", "Beli Kelas Sekali Bayar", "Member membeli kelas berbayar sekali bayar melalui Midtrans dan mendapat akses selamanya setelah pembayaran sukses.", "Member", "Must"],
-    ["F-08", "Langganan Bulanan", "Member berlangganan kelas bulanan melalui Midtrans dan mendapat akses selama periode langganan aktif.", "Member", "Must"],
+    ["F-07", "Beli Kelas Sekali Bayar", "Member memilih metode pembayaran (QRIS, VA, GoPay, OVO) lalu mendapat instruksi pembayaran dengan batas waktu 15 menit. Akses kelas selamanya baru aktif setelah status pembayaran dari Midtrans sukses; bila gagal atau kedaluwarsa, tampil layar gagal dengan tombol coba lagi.", "Member", "Must"],
+    ["F-08", "Langganan Bulanan", "Member berlangganan kelas bulanan melalui Midtrans (pilih metode, instruksi pembayaran, status pending) dan mendapat akses selama periode langganan aktif. Tanggal perpanjangan berikutnya ditampilkan, dan member dapat membatalkan perpanjangan; akses tetap berlaku sampai periode berakhir.", "Member", "Must"],
     ["F-09", "Buka Hari & Tandai Selesai", "Member membuka hari latihan secara berurutan (Hari N terbuka setelah Hari N-1 selesai), melihat daftar gerakan (nama, jumlah, satuan) dan video tutorial opsional, lalu menandai hari selesai.", "Member", "Must"],
     ["F-10", "Kelas Saya, Progres & Riwayat Transaksi", "Menampilkan layar Kelas Saya berisi semua kelas milik member (gratis, sekali bayar, langganan aktif) tanpa tenggat waktu, beserta progres tiap kelas (hari selesai dibagi total hari) dan riwayat transaksi pembelian.", "Member", "Should"],
     ["F-11", "Admin: Kelola Member", "Melihat, menambah, mengubah, dan menonaktifkan data member.", "Admin", "Must"],
@@ -276,6 +276,7 @@ table_after(P[37], [
     ["F-24", "Export CSV Transaksi", "Admin mengekspor daftar transaksi ke file CSV (order_id, tanggal, member, email, kelas, skema, jumlah, status, metode) untuk rentang 30 hari terakhir, bulan ini, atau semua data. File dibuat di aplikasi dari data yang boleh dibaca admin lalu dibagikan atau disimpan ke perangkat.", "Admin", "Should"],
     ["F-25", "Login Google", "Member dan calon coach dapat masuk atau mendaftar satu tap memakai akun Google (OAuth Supabase). Bila email Google sudah terdaftar, akun otomatis ditautkan; bila belum, akun member baru dibuat dengan nama dan foto dari Google.", "Tamu", "Should"],
     ["F-26", "Profil Coach Publik", "Tamu dan member dapat membuka halaman profil coach dari nama trainer di detail kelas atau kartu kelas: foto, nama, badge terverifikasi, spesialisasi, pengalaman, bio, statistik (jumlah kelas, total member), pencapaian turunan otomatis, dan daftar kelas milik coach.", "Tamu, Member", "Should"],
+    ["F-27", "Batal Langganan", "Member dapat membatalkan perpanjangan langganan kelas bulanan dari halaman Langganan Saya; akses tetap berlaku sampai tanggal berakhir periode yang sudah dibayar dan tidak ada penagihan berikutnya.", "Member", "Should"],
 ])
 add(P[38], ["Prioritas: Must = wajib ada di versi 1.0; Should = penting dan diusahakan ada; Could = opsional."])
 
@@ -327,6 +328,10 @@ add(P[46], [
     "Profil coach dapat dilihat tanpa login; data yang tampil hanya data publik coach (nama, foto, bio, spesialisasi, pengalaman, statistik, pencapaian, daftar kelas).",
     "Pencapaian di profil coach dihitung otomatis dari data (jumlah kelas, total member, tahun pengalaman, status terverifikasi) dan tidak dapat disunting manual.",
     "Export CSV transaksi hanya dapat dilakukan oleh admin dan mengikuti filter rentang yang dipilih.",
+    "Transaksi berstatus pending belum memberikan akses kelas; akses aktif hanya setelah status pembayaran sukses (settlement) dari Midtrans.",
+    "Instruksi pembayaran kedaluwarsa setelah 15 menit; transaksi kedaluwarsa atau gagal tidak memberikan akses dan tidak dikenakan biaya.",
+    "Pembatalan langganan menghentikan perpanjangan otomatis; akses tetap berlaku sampai tanggal berakhir periode yang sudah dibayar.",
+    "Metode pembayaran yang didukung: QRIS, Virtual Account, GoPay, dan OVO.",
 ], proto=BULLET)
 add(P[47], [
     "Email harus berformat valid dan unik; password minimal 8 karakter.",
@@ -377,6 +382,11 @@ add(P[58], [
     "Halaman Streak & Pencapaian: jumlah hari beruntun, cara menambah streak, dan daftar badge (3, 7, 30, 100 hari) beserta status tercapai.",
     "Halaman admin: dashboard, kelola member, kelola kelas, hari & gerakan, kelola trainer, verifikasi pendaftaran coach, kelola harga & skema akses, transaksi (termasuk Export CSV).",
     "Halaman admin Export CSV: pilih rentang data (30 hari terakhir, bulan ini, semua data), daftar kolom CSV, tombol Export, dan pratinjau baris.",
+    "Halaman Pilih Pembayaran: ringkasan kelas, pilihan metode (QRIS, VA BCA, GoPay, OVO), total bayar, tombol bayar.",
+    "Halaman Instruksi Pembayaran: status menunggu pembayaran dengan timer 15 menit, QR/kode pembayaran dan tombol salin, rincian kelas, tombol sudah bayar dan batalkan.",
+    "Halaman Pembayaran Sukses: ringkasan order, metode, waktu, total, tombol mulai latihan dan lihat Kelas Saya.",
+    "Halaman Pembayaran Gagal: alasan kedaluwarsa/gagal, catatan tidak dikenakan biaya, tombol coba lagi dan kembali.",
+    "Halaman Langganan Saya: tanggal mulai, perpanjangan berikutnya, harga per bulan, status aktif, dan tombol batalkan langganan.",
 ], proto=BULLET)
 
 # ---------- 13. ERD ----------
@@ -388,9 +398,9 @@ add(P[61], [
     "classes: kelas tutorial gym dari rumah (id, nama, deskripsi, trainer_id nullable, owner_user_id nullable, tipe_akses: gratis/beli/langganan, harga, harga_bulanan, aktif).",
     "class_days: hari latihan berurutan dalam kelas (id, class_id, hari_ke, judul, video_url nullable).",
     "day_exercises: gerakan dalam satu hari latihan (id, day_id, nama, jumlah, satuan).",
-    "class_access: hak akses member atas kelas (id, user_id, class_id, tipe: beli/langganan, mulai, berakhir, status).",
+    "class_access: hak akses member atas kelas (id, user_id, class_id, tipe: beli/langganan, mulai, berakhir, perpanjangan_berikutnya, auto_perpanjang, status).",
     "day_progress: progres hari member (id, user_id, day_id, selesai_pada).",
-    "transactions: transaksi pembayaran (id, user_id, class_id, tipe, jumlah, midtrans_order_id, status, waktu).",
+    "transactions: transaksi pembayaran (id, user_id, class_id, tipe, jumlah, metode, midtrans_order_id, status: pending/sukses/gagal/kedaluwarsa, waktu, kedaluwarsa_pada).",
     "exercises: gerakan custom milik member (id, user_id, nama, satuan).",
     "daily_plans: target Latihan Harian per waktu sholat (id, user_id, waktu_sholat, aktif).",
     "daily_plan_items: gerakan dan jumlah dalam satu waktu sholat (id, plan_id, exercise_id, jumlah).",
