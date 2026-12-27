@@ -114,7 +114,7 @@ def table_after(par, data):
 # ---------- 1. Informasi Proyek ----------
 set_text(P[1], "Judul Project \t: NgeGym - Aplikasi Tutorial Gym dari Rumah")
 set_text(P[6], "Nama Proyek \t\t: NgeGym")
-set_text(P[7], "Versi Dokumen \t: v 1.5")
+set_text(P[7], "Versi Dokumen \t: v 1.6")
 set_text(P[8], "Tanggal \t\t: 24 Desember 2026")
 
 # ---------- 2. Overview ----------
@@ -141,14 +141,15 @@ add(P[16], [
 drop(P[17])
 
 set_text(P[19], "NgeGym adalah aplikasi tutorial gym dari rumah berbasis Flutter (Dart) dengan backend Supabase. Aplikasi "
-                "memiliki dua peran: Member dan Admin. Member dapat mendaftar, melihat katalog kelas, mengakses kelas "
+                "memiliki peran: Member, Coach, dan Admin. Member dapat mendaftar, melihat katalog kelas, mengakses kelas "
                 "gratis, membeli kelas sekali bayar atau berlangganan bulanan melalui Midtrans, membuka hari latihan "
-                "secara berurutan, dan melihat progres serta riwayat transaksi. Admin mengelola data member, "
-                "kelas beserta hari latihan, trainer, harga dan skema akses kelas, serta memantau transaksi.")
+                "secara berurutan, melihat progres serta riwayat transaksi, dan mendaftar sebagai coach. Coach yang "
+                "disetujui admin dapat membuat kelas sendiri beserta harga dan skema aksesnya. Admin mengelola data member, "
+                "kelas beserta hari latihan, trainer, verifikasi pendaftaran coach, harga dan skema akses kelas, serta memantau transaksi.")
 
 set_text(P[21], "Member gym rumahan berusia 16-45 tahun yang terbiasa menggunakan smartphone dan ingin berlatih dengan "
-                "panduan terstruktur dari rumah; admin/pengelola yang mengurus konten kelas, trainer, harga, dan "
-                "transaksi; trainer yang menyusun materi kelas (dikelola oleh admin pada versi 1.0).")
+                "panduan terstruktur dari rumah; calon coach/pelatih yang ingin membagikan program latihan lewat aplikasi; "
+                "admin/pengelola yang mengurus konten kelas, trainer, harga, dan transaksi.")
 
 set_text(P[23], "Ruang lingkup versi 1.0 meliputi: autentikasi (register, login, logout) via Supabase Auth; manajemen "
                 "profil member; katalog kelas dengan filter gratis/berbayar; detail kelas berisi daftar hari latihan; "
@@ -203,6 +204,8 @@ add(P[29], [
     "Admin mengelola kelas, hari latihan, trainer, harga, dan memantau transaksi dari panel admin.",
     "Member membuka Latihan Harian, mengaktifkan izin notifikasi dan lokasi, lalu tap ikon edit pada kartu waktu sholat "
     "untuk mengatur target: pilih gerakan custom, isi jumlah dan satuan, lalu simpan. Target bisa diubah kapan saja.",
+    "Calon coach membuka \"Daftar sebagai Coach\" dari layar login atau Profil, mengisi data pelatih standar dan membuat akun, "
+    "lalu menunggu verifikasi admin; setelah disetujui, login coach membuka halaman Coach untuk membuat kelas dan mengatur harga.",
     "Notifikasi lokal muncul tepat saat waktu sholat tiba berisi daftar gerakan yang harus dilakukan; member tap notifikasi "
     "untuk membuka checklist hari itu dan mencentang gerakan yang sudah dilakukan.",
 ], proto=BULLET)
@@ -222,7 +225,7 @@ table_after(P[31], [
 ])
 
 # ---------- 6. User Roles ----------
-add(P[33], ["Aktor dalam sistem: Tamu, Member, dan Admin."])
+add(P[33], ["Aktor dalam sistem: Tamu, Member, Coach, dan Admin."])
 table_after(P[34], [
     ["Role", "Deskripsi", "Hak Akses"],
     ["Tamu", "Pengunjung yang belum login; hanya dapat menjelajahi aplikasi.",
@@ -231,15 +234,19 @@ table_after(P[34], [
     ["Member", "Pengguna terdaftar yang mengikuti kelas tutorial gym dari rumah.",
      "Registrasi dan login, mengubah profil, melihat katalog dan detail kelas, mengakses kelas gratis, membeli kelas "
      "sekali bayar atau berlangganan bulanan, membuka hari latihan secara berurutan dan menandai hari selesai, melihat progres kelas, melihat "
-     "riwayat transaksi, serta menggunakan Latihan Harian (target gerakan per waktu sholat, kelola gerakan custom, "
-     "checklist harian)."],
+     "riwayat transaksi, menggunakan Latihan Harian (target gerakan per waktu sholat, kelola gerakan custom, "
+     "checklist harian), serta mendaftar sebagai coach."],
+    ["Coach", "Pelatih yang pendaftarannya disetujui admin; dapat membuat dan mengelola kelas sendiri.",
+     "Membuat, mengubah, dan menghapus kelasnya sendiri beserta hari latihan dan gerakan, mengatur skema akses "
+     "(gratis, sekali bayar, langganan bulanan) dan harga kelasnya. Hanya dapat mengelola kelas miliknya sendiri."],
     ["Admin", "Pengelola yang mengoperasikan panel admin.",
-     "Mengelola data member (tambah, edit, nonaktifkan), mengelola kelas beserta hari latihan dan gerakannya, mengelola trainer, "
-     "mengatur harga dan skema akses kelas (gratis, sekali bayar, langganan bulanan), memantau transaksi pembayaran."],
+     "Mengelola data member (tambah, edit, nonaktifkan), mengelola kelas beserta hari latihan dan gerakannya, mengelola trainer "
+     "dan memverifikasi pendaftaran coach (setujui/tolak), mengatur harga dan skema akses kelas (gratis, sekali bayar, "
+     "langganan bulanan), memantau transaksi pembayaran, serta melihat dan menonaktifkan kelas buatan coach."],
 ])
 
 # ---------- 7. Functional Requirements ----------
-add(P[36], ["Fitur utama NgeGym terbagi menjadi fitur tamu (F-00), fitur member app (F-01 s.d. F-10), fitur Latihan Harian (F-16 s.d. F-19), fitur pengingat latihan kelas (F-20), dan fitur admin panel (F-11 s.d. F-15)."])
+add(P[36], ["Fitur utama NgeGym terbagi menjadi fitur tamu (F-00), fitur member app (F-01 s.d. F-10), fitur Latihan Harian (F-16 s.d. F-19), fitur pengingat latihan kelas (F-20), fitur pendaftaran coach dan halaman coach (F-21 s.d. F-22), dan fitur admin panel (F-11 s.d. F-15)."])
 table_after(P[37], [
     ["ID", "Fitur", "Deskripsi", "Aktor", "Prioritas"],
     ["F-00", "Onboarding, Katalog & Detail Kelas Publik", "Saat pertama kali membuka aplikasi, tampil 3 layar onboarding singkat (Lanjut + indikator titik) sebelum ke login atau mode tamu. Tamu dapat melihat katalog kelas dan detail kelas (deskripsi, trainer, daftar hari) tanpa login. Membuka hari latihan, membeli kelas, berlangganan, atau melihat progres memicu prompt login/register.", "Tamu", "Must"],
@@ -247,15 +254,15 @@ table_after(P[37], [
     ["F-02", "Login / Logout", "Autentikasi email dan password; sesi tersimpan; logout menghapus sesi.", "Member, Admin", "Must"],
     ["F-03", "Kelola Profil", "Member melihat dan mengubah nama, nomor telepon, dan foto profil.", "Member", "Should"],
     ["F-04", "Katalog Kelas", "Menampilkan daftar kelas tutorial gym dari rumah dengan penanda gratis, sekali bayar, atau langganan bulanan; dapat difilter.", "Member", "Must"],
-    ["F-05", "Detail Kelas", "Menampilkan deskripsi kelas, trainer, daftar hari latihan, dan status akses member.", "Member", "Must"],
+    ["F-05", "Detail Kelas", "Menampilkan deskripsi kelas, trainer (atau label \"NgeGym Official\" bila kelas tidak memiliki trainer), daftar hari latihan, dan status akses member.", "Member", "Must"],
     ["F-06", "Akses Kelas Gratis", "Member dapat langsung membuka dan menjalani hari latihan pada kelas gratis.", "Member", "Must"],
     ["F-07", "Beli Kelas Sekali Bayar", "Member membeli kelas berbayar sekali bayar melalui Midtrans dan mendapat akses selamanya setelah pembayaran sukses.", "Member", "Must"],
     ["F-08", "Langganan Bulanan", "Member berlangganan kelas bulanan melalui Midtrans dan mendapat akses selama periode langganan aktif.", "Member", "Must"],
     ["F-09", "Buka Hari & Tandai Selesai", "Member membuka hari latihan secara berurutan (Hari N terbuka setelah Hari N-1 selesai), melihat daftar gerakan (nama, jumlah, satuan) dan video tutorial opsional, lalu menandai hari selesai.", "Member", "Must"],
     ["F-10", "Kelas Saya, Progres & Riwayat Transaksi", "Menampilkan layar Kelas Saya berisi semua kelas milik member (gratis, sekali bayar, langganan aktif) tanpa tenggat waktu, beserta progres tiap kelas (hari selesai dibagi total hari) dan riwayat transaksi pembelian.", "Member", "Should"],
     ["F-11", "Admin: Kelola Member", "Melihat, menambah, mengubah, dan menonaktifkan data member.", "Admin", "Must"],
-    ["F-12", "Admin: Kelola Kelas & Hari", "Menambah, mengubah, dan menghapus kelas beserta hari latihan berurutan (judul, video opsional) dan gerakan tiap hari (nama, jumlah, satuan).", "Admin", "Must"],
-    ["F-13", "Admin: Kelola Trainer", "Menambah, mengubah, dan menghapus data trainer.", "Admin", "Must"],
+    ["F-12", "Admin: Kelola Kelas & Hari", "Menambah, mengubah, dan menghapus kelas beserta hari latihan berurutan (judul, video opsional) dan gerakan tiap hari (nama, jumlah, satuan). Field trainer bersifat opsional; kelas tanpa trainer ditampilkan sebagai \"NgeGym Official\". Admin dapat melihat dan menonaktifkan kelas buatan coach.", "Admin", "Must"],
+    ["F-13", "Admin: Kelola Trainer & Verifikasi Coach", "Menambah, mengubah, dan menghapus data trainer, serta memverifikasi pendaftaran coach (setujui/tolak). Coach yang disetujui otomatis masuk daftar trainer.", "Admin", "Must"],
     ["F-14", "Admin: Harga & Skema Akses", "Mengatur skema akses tiap kelas (gratis, sekali bayar, atau langganan bulanan) beserta harganya.", "Admin", "Must"],
     ["F-15", "Admin: Pantau Transaksi", "Melihat daftar transaksi pembayaran dan statusnya dari Midtrans.", "Admin", "Must"],
     ["F-16", "Latihan Harian: Susun Target", "Member menyusun target harian per waktu sholat (Subuh, Dzuhur, Ashar, Maghrib, Isya) dengan memilih gerakan custom miliknya dan mengisi jumlah serta satuan tiap gerakan. Target dapat diubah kapan saja dan langsung berlaku.", "Member", "Must"],
@@ -263,6 +270,8 @@ table_after(P[37], [
     ["F-18", "Latihan Harian: Notifikasi Waktu Sholat", "Notifikasi lokal muncul tepat saat waktu sholat tiba sesuai jadwal sholat otomatis dari lokasi member, berisi daftar gerakan (nama, jumlah, satuan) yang harus dilakukan pada waktu tersebut; tap notifikasi membuka checklist hari itu.", "Member", "Must"],
     ["F-19", "Latihan Harian: Checklist Harian", "Member mencentang gerakan yang sudah dilakukan pada tiap waktu sholat; checklist berjalan hari ini dan direset otomatis setiap hari.", "Member", "Must"],
     ["F-20", "Pengingat Latihan Kelas", "Notifikasi lokal harian sesuai jam pilihan member (default 07:00) yang mengingatkan kelas yang sedang dijalani, mis. \"Hari ini latihan: Core & Abs 30 Hari — Hari 3\". Diatur lewat satu toggle global di layar Kelas Saya; pengingat berhenti untuk kelas yang sudah selesai.", "Member", "Should"],
+    ["F-21", "Pendaftaran Coach", "Form pendaftaran coach dengan data standar pelatih (nama lengkap, foto, email, no. HP, alamat, pengalaman tahun, spesialisasi, bio, sertifikat) sekaligus membuat akun login ber-role coach. Pendaftaran berstatus pending sampai admin menyetujui; bila disetujui, data masuk ke trainers dan halaman Coach terbuka.", "Calon Coach", "Should"],
+    ["F-22", "Coach: Kelola Kelas & Harga", "Coach yang sudah disetujui dapat membuat, mengubah, dan menghapus kelasnya sendiri (hari latihan dan gerakan) serta mengatur skema akses (gratis, sekali bayar, langganan bulanan) dan harga kelasnya. Hanya berlaku untuk kelas miliknya sendiri.", "Coach", "Must"],
 ])
 add(P[38], ["Prioritas: Must = wajib ada di versi 1.0; Should = penting dan diusahakan ada; Could = opsional."])
 
@@ -301,6 +310,10 @@ add(P[46], [
     "Target tiap waktu sholat disusun dari daftar gerakan custom milik member, masing-masing dengan jumlah dan satuan (mis. 3 x 12 rep, 30 detik).",
     "Target berlaku sama setiap hari dan dapat diubah kapan saja; perubahan langsung berlaku.",
     "Notifikasi pengingat dikirim tepat saat waktu sholat tiba, berisi daftar gerakan pada waktu tersebut.",
+    "Kelas boleh tidak memiliki trainer; kelas tersebut ditampilkan sebagai \"NgeGym Official\" di katalog dan detail kelas.",
+    "Pendaftaran coach berstatus pending sampai disetujui admin; selama pending calon coach belum bisa login ke halaman Coach.",
+    "Coach yang disetujui hanya dapat membuat dan mengubah kelas miliknya sendiri; admin dapat melihat dan menonaktifkan kelas tersebut.",
+    "Kelas yang dibuat coach mengikuti aturan urutan hari yang sama (Hari N terbuka setelah Hari N-1 selesai).",
     "Kelas yang dibeli sekali bayar berlaku selamanya tanpa tenggat waktu dan dapat dibuka kapan saja.",
     "Kelas milik member (gratis, sekali bayar, langganan aktif) tampil di layar Kelas Saya beserta progresnya.",
     "Pengingat latihan kelas hanya dikirim untuk kelas yang belum selesai, mengikuti jam pilihan member (default 07:00), dan dapat dimatikan lewat toggle.",
@@ -336,7 +349,7 @@ add(P[58], [
     "Alur tamu: katalog kelas → detail kelas → tap \"Mulai\" atau \"Beli\" → bottom sheet login/register.",
     "Beranda member: katalog kelas dan lanjutkan latihan terakhir.",
     "Halaman katalog kelas dengan filter gratis/berbayar.",
-    "Halaman detail kelas: deskripsi, trainer, daftar hari latihan, dan status akses.",
+    "Halaman detail kelas: deskripsi, trainer (atau label \"NgeGym Official\"), daftar hari latihan, dan status akses.",
     "Halaman hari latihan: video opsional, daftar gerakan (nama, jumlah, satuan), tombol tandai selesai, dan indikator progres.",
     "Halaman Kelas Saya: daftar kelas milik member (gratis, sekali bayar, langganan aktif) tanpa tenggat waktu, progres tiap kelas, toggle dan jam pengingat latihan harian.",
     "Halaman progres kelas dan riwayat transaksi.",
@@ -344,15 +357,19 @@ add(P[58], [
     "Halaman Latihan Harian: setup target per waktu sholat, kelola gerakan custom, checklist harian, dan izin notifikasi.",
     "Halaman Atur Target Sholat: daftar gerakan (nama, jumlah, satuan) untuk satu waktu sholat, tombol tambah/hapus gerakan, dan simpan.",
     "Bottom sheet Pilih Gerakan: cari dan pilih gerakan custom milik member, atau buat gerakan baru.",
-    "Halaman admin: dashboard, kelola member, kelola kelas, hari & gerakan, kelola trainer, kelola harga & skema akses, transaksi.",
+    "Halaman Daftar sebagai Coach: form data pelatih standar (nama, foto, email, no. HP, alamat, pengalaman, spesialisasi, bio, sertifikat) dan akun login.",
+    "Halaman Status Pendaftaran Coach: status menunggu verifikasi admin, alur verifikasi, dan tombol kembali.",
+    "Halaman Coach: daftar kelas milik coach beserta skema dan harga, tombol buat kelas baru, form kelas (nama, deskripsi, skema akses, harga, jumlah hari, kelola hari & gerakan).",
+    "Halaman admin: dashboard, kelola member, kelola kelas, hari & gerakan, kelola trainer, verifikasi pendaftaran coach, kelola harga & skema akses, transaksi.",
 ], proto=BULLET)
 
 # ---------- 13. ERD ----------
 set_text(P[60], "Diagram ERD akan dilengkapi pada revisi berikutnya.")
 add(P[61], [
-    "users: data akun dan profil member/admin (id, nama, email, telepon, role, foto, status, reminder_enabled, reminder_time).",
-    "trainers: data trainer penyusun kelas (id, nama, bio, foto).",
-    "classes: kelas tutorial gym dari rumah (id, nama, deskripsi, trainer_id, tipe_akses: gratis/beli/langganan, harga, harga_bulanan, aktif).",
+    "users: data akun dan profil member/coach/admin (id, nama, email, telepon, role: member/coach/admin, foto, status, reminder_enabled, reminder_time).",
+    "trainers: data trainer penyusun kelas (id, user_id nullable, nama, bio, foto, spesialisasi, pengalaman_tahun).",
+    "coach_registrations: pendaftaran coach (id, nama, foto, email, telepon, alamat, pengalaman_tahun, spesialisasi, bio, sertifikat_url, status: pending/disetujui/ditolak, catatan_admin, waktu_daftar).",
+    "classes: kelas tutorial gym dari rumah (id, nama, deskripsi, trainer_id nullable, owner_user_id nullable, tipe_akses: gratis/beli/langganan, harga, harga_bulanan, aktif).",
     "class_days: hari latihan berurutan dalam kelas (id, class_id, hari_ke, judul, video_url nullable).",
     "day_exercises: gerakan dalam satu hari latihan (id, day_id, nama, jumlah, satuan).",
     "class_access: hak akses member atas kelas (id, user_id, class_id, tipe: beli/langganan, mulai, berakhir, status).",
@@ -364,7 +381,8 @@ add(P[61], [
     "daily_checklists: checklist harian (id, user_id, tanggal, plan_item_id, selesai).",
 ], proto=BULLET)
 add(P[62], [
-    "trainers 1 - N classes; classes 1 - N class_days; class_days 1 - N day_exercises.",
+    "trainers 1 - N classes (relasi opsional; kelas boleh tanpa trainer); classes 1 - N class_days; class_days 1 - N day_exercises.",
+    "users 1 - N coach_registrations; users 1 - N classes (owner_user_id untuk kelas buatan coach).",
     "users 1 - N class_access; classes 1 - N class_access.",
     "users 1 - N day_progress; class_days 1 - N day_progress.",
     "users 1 - N transactions; classes 1 - N transactions.",
