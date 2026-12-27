@@ -114,7 +114,7 @@ def table_after(par, data):
 # ---------- 1. Informasi Proyek ----------
 set_text(P[1], "Judul Project \t: NgeGym - Aplikasi Tutorial Gym dari Rumah")
 set_text(P[6], "Nama Proyek \t\t: NgeGym")
-set_text(P[7], "Versi Dokumen \t: v 1.6")
+set_text(P[7], "Versi Dokumen \t: v 1.7")
 set_text(P[8], "Tanggal \t\t: 24 Desember 2026")
 
 # ---------- 2. Overview ----------
@@ -271,7 +271,7 @@ table_after(P[37], [
     ["F-19", "Latihan Harian: Checklist Harian", "Member mencentang gerakan yang sudah dilakukan pada tiap waktu sholat; checklist berjalan hari ini dan direset otomatis setiap hari.", "Member", "Must"],
     ["F-20", "Pengingat Latihan Kelas", "Notifikasi lokal harian sesuai jam pilihan member (default 07:00) yang mengingatkan kelas yang sedang dijalani, mis. \"Hari ini latihan: Core & Abs 30 Hari — Hari 3\". Diatur lewat satu toggle global di layar Kelas Saya; pengingat berhenti untuk kelas yang sudah selesai.", "Member", "Should"],
     ["F-21", "Pendaftaran Coach", "Form pendaftaran coach dengan data standar pelatih (nama lengkap, foto, email, no. HP, alamat, pengalaman tahun, spesialisasi, bio, sertifikat) sekaligus membuat akun login ber-role coach. Pendaftaran berstatus pending sampai admin menyetujui; bila disetujui, data masuk ke trainers dan halaman Coach terbuka.", "Calon Coach", "Should"],
-    ["F-22", "Coach: Kelola Kelas & Harga", "Coach yang sudah disetujui dapat membuat, mengubah, dan menghapus kelasnya sendiri (hari latihan dan gerakan) serta mengatur skema akses (gratis, sekali bayar, langganan bulanan) dan harga kelasnya. Hanya berlaku untuk kelas miliknya sendiri.", "Coach", "Must"],
+    ["F-22", "Coach: Kelola Kelas & Harga", "Coach yang sudah disetujui dapat membuat, mengubah, dan menghapus kelasnya sendiri (hari latihan dan gerakan), mengatur skema akses (gratis, sekali bayar, langganan bulanan) dan harga kelasnya, serta melihat daftar member yang mengikuti kelasnya beserta progresnya. Hanya berlaku untuk kelas miliknya sendiri.", "Coach", "Must"],
 ])
 add(P[38], ["Prioritas: Must = wajib ada di versi 1.0; Should = penting dan diusahakan ada; Could = opsional."])
 
@@ -314,6 +314,7 @@ add(P[46], [
     "Pendaftaran coach berstatus pending sampai disetujui admin; selama pending calon coach belum bisa login ke halaman Coach.",
     "Coach yang disetujui hanya dapat membuat dan mengubah kelas miliknya sendiri; admin dapat melihat dan menonaktifkan kelas tersebut.",
     "Kelas yang dibuat coach mengikuti aturan urutan hari yang sama (Hari N terbuka setelah Hari N-1 selesai).",
+    "Coach dapat melihat daftar member kelasnya (nama, hari terakhir, progres, waktu aktif terakhir) tetapi tidak dapat mengubah data member.",
     "Kelas yang dibeli sekali bayar berlaku selamanya tanpa tenggat waktu dan dapat dibuka kapan saja.",
     "Kelas milik member (gratis, sekali bayar, langganan aktif) tampil di layar Kelas Saya beserta progresnya.",
     "Pengingat latihan kelas hanya dikirim untuk kelas yang belum selesai, mengikuti jam pilihan member (default 07:00), dan dapat dimatikan lewat toggle.",
@@ -359,7 +360,10 @@ add(P[58], [
     "Bottom sheet Pilih Gerakan: cari dan pilih gerakan custom milik member, atau buat gerakan baru.",
     "Halaman Daftar sebagai Coach: form data pelatih standar (nama, foto, email, no. HP, alamat, pengalaman, spesialisasi, bio, sertifikat) dan akun login.",
     "Halaman Status Pendaftaran Coach: status menunggu verifikasi admin, alur verifikasi, dan tombol kembali.",
-    "Halaman Coach: daftar kelas milik coach beserta skema dan harga, tombol buat kelas baru, form kelas (nama, deskripsi, skema akses, harga, jumlah hari, kelola hari & gerakan).",
+    "Halaman Coach: daftar kelas milik coach beserta skema dan harga, tombol buat kelas baru, form kelas (nama, deskripsi, skema akses, harga, jumlah hari).",
+    "Halaman Coach Kelola Hari: daftar hari kelas (judul, jumlah gerakan, status video) dan tombol tambah hari.",
+    "Halaman Coach Form Hari: judul hari, hari ke, video URL opsional, dan daftar gerakan (nama, jumlah, satuan).",
+    "Halaman Coach Daftar Member: daftar member yang mengikuti kelas coach beserta hari terakhir, progres, dan waktu aktif terakhir.",
     "Halaman admin: dashboard, kelola member, kelola kelas, hari & gerakan, kelola trainer, verifikasi pendaftaran coach, kelola harga & skema akses, transaksi.",
 ], proto=BULLET)
 
