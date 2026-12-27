@@ -114,7 +114,7 @@ def table_after(par, data):
 # ---------- 1. Informasi Proyek ----------
 set_text(P[1], "Judul Project \t: NgeGym - Aplikasi Tutorial Gym dari Rumah")
 set_text(P[6], "Nama Proyek \t\t: NgeGym")
-set_text(P[7], "Versi Dokumen \t: v 1.7")
+set_text(P[7], "Versi Dokumen \t: v 1.8")
 set_text(P[8], "Tanggal \t\t: 24 Desember 2026")
 
 # ---------- 2. Overview ----------
@@ -229,10 +229,10 @@ add(P[33], ["Aktor dalam sistem: Tamu, Member, Coach, dan Admin."])
 table_after(P[34], [
     ["Role", "Deskripsi", "Hak Akses"],
     ["Tamu", "Pengunjung yang belum login; hanya dapat menjelajahi aplikasi.",
-     "Melihat katalog kelas dan detail kelas (deskripsi, trainer, daftar hari). Tidak dapat membuka hari latihan, membeli kelas, "
+     "Melihat katalog kelas dan detail kelas (deskripsi, trainer, daftar hari) serta profil coach publik. Tidak dapat membuka hari latihan, membeli kelas, "
      "berlangganan, atau melihat progres; aksi tersebut meminta login/register."],
     ["Member", "Pengguna terdaftar yang mengikuti kelas tutorial gym dari rumah.",
-     "Registrasi dan login, mengubah profil, melihat katalog dan detail kelas, mengakses kelas gratis, membeli kelas "
+     "Registrasi dan login (termasuk login Google), mengubah profil, melihat katalog dan detail kelas, mengakses kelas gratis, membeli kelas "
      "sekali bayar atau berlangganan bulanan, membuka hari latihan secara berurutan dan menandai hari selesai, melihat progres kelas, melihat "
      "riwayat transaksi, menggunakan Latihan Harian (target gerakan per waktu sholat, kelola gerakan custom, "
      "checklist harian), serta mendaftar sebagai coach."],
@@ -246,12 +246,12 @@ table_after(P[34], [
 ])
 
 # ---------- 7. Functional Requirements ----------
-add(P[36], ["Fitur utama NgeGym terbagi menjadi fitur tamu (F-00), fitur member app (F-01 s.d. F-10), fitur Latihan Harian (F-16 s.d. F-19), fitur pengingat latihan kelas (F-20), fitur pendaftaran coach dan halaman coach (F-21 s.d. F-22), dan fitur admin panel (F-11 s.d. F-15)."])
+add(P[36], ["Fitur utama NgeGym terbagi menjadi fitur tamu (F-00), fitur member app (F-01 s.d. F-10), fitur Latihan Harian (F-16 s.d. F-19), fitur pengingat latihan kelas (F-20), fitur pendaftaran coach dan halaman coach (F-21 s.d. F-22), fitur streak dan pencapaian (F-23), fitur export CSV transaksi (F-24), login Google (F-25), profil coach publik (F-26), dan fitur admin panel (F-11 s.d. F-15)."])
 table_after(P[37], [
     ["ID", "Fitur", "Deskripsi", "Aktor", "Prioritas"],
     ["F-00", "Onboarding, Katalog & Detail Kelas Publik", "Saat pertama kali membuka aplikasi, tampil 3 layar onboarding singkat (Lanjut + indikator titik) sebelum ke login atau mode tamu. Tamu dapat melihat katalog kelas dan detail kelas (deskripsi, trainer, daftar hari) tanpa login. Membuka hari latihan, membeli kelas, berlangganan, atau melihat progres memicu prompt login/register.", "Tamu", "Must"],
     ["F-01", "Registrasi Member", "Member mendaftar dengan nama, email, password, dan nomor telepon; akun dibuat melalui Supabase Auth.", "Member", "Must"],
-    ["F-02", "Login / Logout", "Autentikasi email dan password; sesi tersimpan; logout menghapus sesi.", "Member, Admin", "Must"],
+    ["F-02", "Login / Logout", "Autentikasi email dan password; sesi tersimpan; logout menghapus sesi. Tersedia juga login dengan akun Google (OAuth) di layar login dan register.", "Member, Admin", "Must"],
     ["F-03", "Kelola Profil", "Member melihat dan mengubah nama, nomor telepon, dan foto profil.", "Member", "Should"],
     ["F-04", "Katalog Kelas", "Menampilkan daftar kelas tutorial gym dari rumah dengan penanda gratis, sekali bayar, atau langganan bulanan; dapat difilter.", "Member", "Must"],
     ["F-05", "Detail Kelas", "Menampilkan deskripsi kelas, trainer (atau label \"NgeGym Official\" bila kelas tidak memiliki trainer), daftar hari latihan, dan status akses member.", "Member", "Must"],
@@ -272,6 +272,10 @@ table_after(P[37], [
     ["F-20", "Pengingat Latihan Kelas", "Notifikasi lokal harian sesuai jam pilihan member (default 07:00) yang mengingatkan kelas yang sedang dijalani, mis. \"Hari ini latihan: Core & Abs 30 Hari — Hari 3\". Diatur lewat satu toggle global di layar Kelas Saya; pengingat berhenti untuk kelas yang sudah selesai.", "Member", "Should"],
     ["F-21", "Pendaftaran Coach", "Form pendaftaran coach dengan data standar pelatih (nama lengkap, foto, email, no. HP, alamat, pengalaman tahun, spesialisasi, bio, sertifikat) sekaligus membuat akun login ber-role coach. Pendaftaran berstatus pending sampai admin menyetujui; bila disetujui, data masuk ke trainers dan halaman Coach terbuka.", "Calon Coach", "Should"],
     ["F-22", "Coach: Kelola Kelas & Harga", "Coach yang sudah disetujui dapat membuat, mengubah, dan menghapus kelasnya sendiri (hari latihan dan gerakan), mengatur skema akses (gratis, sekali bayar, langganan bulanan) dan harga kelasnya, serta melihat daftar member yang mengikuti kelasnya beserta progresnya. Hanya berlaku untuk kelas miliknya sendiri.", "Coach", "Must"],
+    ["F-23", "Streak & Pencapaian", "Streak dihitung per hari kalender: bertambah 1 bila member menyelesaikan minimal satu aktivitas pada hari itu (satu hari latihan kelas atau checklist Latihan Harian). Bila satu hari terlewat, streak kembali ke 1. Badge pencapaian diturunkan dari jumlah streak (3, 7, 30, 100 hari) dan ditampilkan di beranda, profil, serta halaman Streak & Pencapaian.", "Member", "Should"],
+    ["F-24", "Export CSV Transaksi", "Admin mengekspor daftar transaksi ke file CSV (order_id, tanggal, member, email, kelas, skema, jumlah, status, metode) untuk rentang 30 hari terakhir, bulan ini, atau semua data. File dibuat di aplikasi dari data yang boleh dibaca admin lalu dibagikan atau disimpan ke perangkat.", "Admin", "Should"],
+    ["F-25", "Login Google", "Member dan calon coach dapat masuk atau mendaftar satu tap memakai akun Google (OAuth Supabase). Bila email Google sudah terdaftar, akun otomatis ditautkan; bila belum, akun member baru dibuat dengan nama dan foto dari Google.", "Tamu", "Should"],
+    ["F-26", "Profil Coach Publik", "Tamu dan member dapat membuka halaman profil coach dari nama trainer di detail kelas atau kartu kelas: foto, nama, badge terverifikasi, spesialisasi, pengalaman, bio, statistik (jumlah kelas, total member), pencapaian turunan otomatis, dan daftar kelas milik coach.", "Tamu, Member", "Should"],
 ])
 add(P[38], ["Prioritas: Must = wajib ada di versi 1.0; Should = penting dan diusahakan ada; Could = opsional."])
 
@@ -318,6 +322,11 @@ add(P[46], [
     "Kelas yang dibeli sekali bayar berlaku selamanya tanpa tenggat waktu dan dapat dibuka kapan saja.",
     "Kelas milik member (gratis, sekali bayar, langganan aktif) tampil di layar Kelas Saya beserta progresnya.",
     "Pengingat latihan kelas hanya dikirim untuk kelas yang belum selesai, mengikuti jam pilihan member (default 07:00), dan dapat dimatikan lewat toggle.",
+    "Streak bertambah satu per hari kalender bila member menyelesaikan minimal satu hari latihan kelas atau checklist Latihan Harian; satu hari terlewat mereset streak ke 1.",
+    "Badge pencapaian (3, 7, 30, 100 hari) diturunkan dari nilai streak dan tidak disimpan sebagai data terpisah.",
+    "Profil coach dapat dilihat tanpa login; data yang tampil hanya data publik coach (nama, foto, bio, spesialisasi, pengalaman, statistik, pencapaian, daftar kelas).",
+    "Pencapaian di profil coach dihitung otomatis dari data (jumlah kelas, total member, tahun pengalaman, status terverifikasi) dan tidak dapat disunting manual.",
+    "Export CSV transaksi hanya dapat dilakukan oleh admin dan mengikuti filter rentang yang dipilih.",
 ], proto=BULLET)
 add(P[47], [
     "Email harus berformat valid dan unik; password minimal 8 karakter.",
@@ -364,14 +373,17 @@ add(P[58], [
     "Halaman Coach Kelola Hari: daftar hari kelas (judul, jumlah gerakan, status video) dan tombol tambah hari.",
     "Halaman Coach Form Hari: judul hari, hari ke, video URL opsional, dan daftar gerakan (nama, jumlah, satuan).",
     "Halaman Coach Daftar Member: daftar member yang mengikuti kelas coach beserta hari terakhir, progres, dan waktu aktif terakhir.",
-    "Halaman admin: dashboard, kelola member, kelola kelas, hari & gerakan, kelola trainer, verifikasi pendaftaran coach, kelola harga & skema akses, transaksi.",
+    "Halaman Profil Coach (publik): foto, nama, badge terverifikasi, spesialisasi, pengalaman, bio, statistik, pencapaian turunan, dan daftar kelas coach.",
+    "Halaman Streak & Pencapaian: jumlah hari beruntun, cara menambah streak, dan daftar badge (3, 7, 30, 100 hari) beserta status tercapai.",
+    "Halaman admin: dashboard, kelola member, kelola kelas, hari & gerakan, kelola trainer, verifikasi pendaftaran coach, kelola harga & skema akses, transaksi (termasuk Export CSV).",
+    "Halaman admin Export CSV: pilih rentang data (30 hari terakhir, bulan ini, semua data), daftar kolom CSV, tombol Export, dan pratinjau baris.",
 ], proto=BULLET)
 
 # ---------- 13. ERD ----------
 set_text(P[60], "Diagram ERD akan dilengkapi pada revisi berikutnya.")
 add(P[61], [
-    "users: data akun dan profil member/coach/admin (id, nama, email, telepon, role: member/coach/admin, foto, status, reminder_enabled, reminder_time).",
-    "trainers: data trainer penyusun kelas (id, user_id nullable, nama, bio, foto, spesialisasi, pengalaman_tahun).",
+    "users: data akun dan profil member/coach/admin (id, nama, email, telepon, role: member/coach/admin, foto, status, reminder_enabled, reminder_time, streak_count, streak_last_date).",
+    "trainers: data trainer penyusun kelas (id, user_id nullable, nama, bio, foto, spesialisasi, pengalaman_tahun, sertifikat_url).",
     "coach_registrations: pendaftaran coach (id, nama, foto, email, telepon, alamat, pengalaman_tahun, spesialisasi, bio, sertifikat_url, status: pending/disetujui/ditolak, catatan_admin, waktu_daftar).",
     "classes: kelas tutorial gym dari rumah (id, nama, deskripsi, trainer_id nullable, owner_user_id nullable, tipe_akses: gratis/beli/langganan, harga, harga_bulanan, aktif).",
     "class_days: hari latihan berurutan dalam kelas (id, class_id, hari_ke, judul, video_url nullable).",
